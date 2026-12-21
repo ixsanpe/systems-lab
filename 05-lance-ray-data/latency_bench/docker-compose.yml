@@ -1,0 +1,14 @@
+# SeaweedFS (S3 API) behind Toxiproxy (adds artificial network latency).
+# (MinIO's official images are no longer published, so SeaweedFS stands in as the S3 server.)
+#   direct to S3 : http://localhost:8333
+#   via proxy    : http://localhost:19000   (latency toxic set by setup_toxic.sh)
+services:
+  s3:
+    image: chrislusf/seaweedfs:latest
+    command: server -s3 -dir=/data
+    ports: ["8333:8333"]
+    volumes: ["./s3-data:/data"]
+  toxiproxy:
+    image: ghcr.io/shopify/toxiproxy:latest
+    ports: ["8474:8474", "19000:19000"]
+    depends_on: [s3]

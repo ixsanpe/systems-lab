@@ -1,0 +1,4 @@
+{"exp": "probe_native_lance", "loc": "local", "scan_batch_size": "default", "ttfb_s": 9.5, "wall_s": 10.1, "rows": 1024}
+{"exp": "probe_native_lance", "loc": "local", "scan_batch_size": 16, "ttfb_s": 1.9, "wall_s": 2.5, "rows": 1024}
+{"exp": "probe_native_lance", "loc": "s3", "scan_batch_size": "default", "ttfb_s": 155.0, "wall_s": 156.7, "rows": 1024}
+{"exp": "probe_native_lance", "loc": "s3", "scan_batch_size": 16, "ttfb_s": 4.9, "wall_s": 5.8, "rows": 1024}
