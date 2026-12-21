@@ -13,3 +13,6 @@ __pycache__/
 03-physical-ai-av/data/
 03-physical-ai-av/checkpoints/
 03-physical-ai-av/logs/
+# 05-lance-ray-data
+05-lance-ray-data/latency_bench/s3-data
+05-lance-ray-data/data/

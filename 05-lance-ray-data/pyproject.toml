@@ -1,0 +1,13 @@
+[project]
+name = "lance-ray-data"
+version = "0.1.0"
+description = "Lance vs Parquet random access, scans and vector search, through Ray Data"
+requires-python = "==3.11.*"
+# Pinned to the versions of the 2026-11-19 run (ray_data_bench/results/env.json) so numbers stay comparable.
+dependencies = [
+    "duckdb==1.5.5",
+    "numpy==2.4.6",
+    "pyarrow==25.0.0",
+    "pylance==9.0.1",
+    "ray[data]==2.56.1",
+]

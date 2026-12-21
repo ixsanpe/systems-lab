@@ -1,0 +1,37 @@
+python 3.11.14  ray 2.56.1  pylance 9.0.1  macOS-26.6.2-arm64-arm-64bit
+
+(A) Lance scanner alone: first two batches
+  {"scanner_options": "none (default)", "ttfb_s": 2.73, "batch_rows": [8192, 808], "batch_mb": [8192, 808]}
+  {"scanner_options": {"batch_size": 16}, "ttfb_s": 0.03, "batch_rows": [16, 16], "batch_mb": [16, 16]}
+  {"scanner_options": {"batch_size": 1024}, "ttfb_s": 0.48, "batch_rows": [1024, 1024], "batch_mb": [1024, 1024]}
+  {"scanner_options": {"batch_size_bytes": 16777216}, "ttfb_s": 2.09, "batch_rows": [16, 16], "batch_mb": [16, 16]}
+
+(B) ray.data.read_lance: first three blocks and arrival times
+  {"scanner_options": "none (default)", "ttfb_s": 2.93, "block_rows": [1, 1, 1], "block_mb": [1, 1, 1], "block_arrival_s": [2.93, 2.93, 2.93]}
+  {"scanner_options": {"batch_size": 16, "columns": ["blob"]}, "ttfb_s": 1.08, "block_rows": [1, 1, 1], "block_mb": [1, 1, 1], "block_arrival_s": [1.08, 1.08, 1.09]}
+  {"scanner_options": {"batch_size": 1024, "columns": ["blob"]}, "ttfb_s": 1.3, "block_rows": [1, 1, 1], "block_mb": [1, 1, 1], "block_arrival_s": [1.3, 1.3, 1.3]}
+  {"scanner_options": {"batch_size_bytes": 16777216, "columns": ["blob"]}, "ttfb_s": 3.29, "block_rows": [1, 1, 1], "block_mb": [1, 1, 1], "block_arrival_s": [3.29, 3.29, 3.29]}
+2026-11-19 15:54:55,245	INFO streaming_executor.py:193 -- Starting execution of Dataset dataset_2_0. Full logs are in /tmp/ray/session_2026-11-19_15-54-51_670806_92909/logs/ray-data
+2026-11-19 15:54:55,245	INFO streaming_executor.py:194 -- Execution plan of Dataset dataset_2_0: InputDataBuffer[Input] -> TaskPoolMapOperator[ReadLance] -> LimitOperator[limit=64]
+2026-11-19 15:54:57,819	INFO streaming_executor.py:327 -- ✔️  Dataset dataset_2_0 execution finished in 2.57 seconds
+OPTS null materialize(limit 64): 3.3s
+Operator 1 ReadLance->SplitBlocks(200): 1 tasks executed, 66 blocks produced in 1.87s
+* Remote wall time: 12.87us min, 1.81s max, 27.39ms mean, 1.81s total
+* Output num rows per block: 1 min, 1 max, 1 mean, 66 total
+* Operator throughput:
+Operator 2 limit=64: 1 tasks executed, 64 blocks produced in 1.87s
+* Remote wall time: 12.87us min, 1.81s max, 28.24ms mean, 1.81s total
+* Output num rows per block: 1 min, 1 max, 1 mean, 64 total
+* Operator throughput:
+2026-11-19 15:55:03,987	INFO streaming_executor.py:193 -- Starting execution of Dataset dataset_2_0. Full logs are in /tmp/ray/session_2026-11-19_15-55-00_410418_93257/logs/ray-data
+2026-11-19 15:55:03,987	INFO streaming_executor.py:194 -- Execution plan of Dataset dataset_2_0: InputDataBuffer[Input] -> TaskPoolMapOperator[ReadLance] -> LimitOperator[limit=64]
+2026-11-19 15:55:04,767	INFO streaming_executor.py:327 -- ✔️  Dataset dataset_2_0 execution finished in 0.78 seconds
+OPTS {"batch_size":16} materialize(limit 64): 1.5s
+Operator 1 ReadLance->SplitBlocks(200): 1 tasks executed, 65 blocks produced in 0.07s
+* Remote wall time: 13.62us min, 41.9ms max, 665.66us mean, 43.27ms total
+* Output num rows per block: 1 min, 1 max, 1 mean, 65 total
+* Operator throughput:
+Operator 2 limit=64: 1 tasks executed, 64 blocks produced in 0.07s
+* Remote wall time: 13.62us min, 41.9ms max, 675.79us mean, 43.25ms total
+* Output num rows per block: 1 min, 1 max, 1 mean, 64 total
+* Operator throughput:
